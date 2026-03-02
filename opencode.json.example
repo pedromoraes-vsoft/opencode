@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "model": "google/gemini-2.5-flash",
+  "permission": {
+    "*": "ask",
+    "bash": "ask",
+    "glob": "ask",
+    "skill": "ask",
+    "edit": "ask"
+  },
+  "mcp": {
+    "datadog": {
+      "type": "local",
+      "command": ["mcp-server-datadog"],
+      "environment": {
+        "DATADOG_API_KEY": "YOU_API_KEY",
+        "DATADOG_APP_KEY": "YOU_APP_KEY",
+        "DATADOG_SITE": "us3.datadoghq.com"
+      },
+      "enabled": true
+    },
+    "stitch": {
+      "type": "remote",
+      "url": "https://stitch.googleapis.com/mcp",
+      "enabled": true,
+      "headers": {
+        "X-Goog-Api-Key": "YOU_API_KEY"
+      }
+    },
+    "github": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "environment": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOU_PAT"
+      },
+      "enabled": true
+    }
+  }
+}
